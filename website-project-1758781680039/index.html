@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Crafter - Modern & Responsive Resume Builder</title>
+    <meta name="description" content="Build modern, professional, and responsive resumes with ease. Customize templates, fonts, and colors, then download as PDF or share.">
+    <meta name="keywords" content="resume builder, cv creator, professional resume, responsive, static, modern design, pdf download">
+    <meta name="author" content="Your Name">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'serif': ['Merriweather', 'serif'],
+                        'mono': ['Fira Code', 'monospace'],
+                        'primary': ['var(--font-primary, ui-sans-serif)'],
+                        'secondary': ['var(--font-secondary, ui-sans-serif)']
+                    },
+                    colors: {
+                        'primary': 'var(--color-primary, #4F46E5)',
+                        'accent': 'var(--color-accent, #10B981)',
+                        'text-dark': 'var(--color-text-dark, #1F2937)',
+                        'text-light': 'var(--color-text-light, #374151)',
+                        'bg-light': 'var(--color-bg-light, #F9FAFB)',
+                        'bg-dark': 'var(--color-bg-dark, #FFFFFF)',
+                        'border-color': 'var(--color-border, #E5E7EB)'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts - will be dynamically selected, but add common ones for fallback/initial state -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans antialiased text-text-dark bg-bg-light transition-colors duration-300">
+    <header class="bg-primary text-white p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex items-center justify-between">
+            <h1 class="text-3xl font-bold tracking-tight">Resume Crafter</h1>
+            <nav>
+                <a href="#forms" class="hidden sm:inline-block px-4 py-2 rounded-md hover:bg-white hover:text-primary transition-colors duration-200">Build</a>
+                <a href="#preview" class="hidden sm:inline-block px-4 py-2 rounded-md hover:bg-white hover:text-primary transition-colors duration-200">Preview</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="app-container" class="relative flex flex-col lg:flex-row min-h-[calc(100vh-68px)]">
+        <!-- Form Sidebar -->
+        <aside id="forms" class="w-full lg:w-1/2 xl:w-2/5 p-6 bg-white border-b lg:border-r lg:border-b-0 border-border-color shadow-lg overflow-y-auto max-h-[calc(100vh-68px)] custom-scrollbar">
+            <h2 class="text-2xl font-semibold mb-6 text-primary">Your Resume Details</h2>
+
+            <!-- Customization Options -->
+            <section class="mb-8 p-6 bg-bg-light rounded-lg shadow-inner">
+                <h3 class="text-xl font-semibold mb-4 text-text-light">Customize Appearance</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="template-select" class="block text-sm font-medium text-text-light mb-1">Choose Template</label>
+                        <select id="template-select" class="w-full p-2 border border-border-color rounded-md focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white shadow-sm">
+                            <option value="modern" selected>Modern Professional</option>
+                            <option value="minimal">Minimalist Clean</option>
+                            <option value="classic">Classic Elegant</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="font-select" class="block text-sm font-medium text-text-light mb-1">Select Font Pair</label>
+                        <select id="font-select" class="w-full p-2 border border-border-color rounded-md focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white shadow-sm">
+                            <option value="inter-merriweather" selected>Inter & Merriweather</option>
+                            <option value="opensans-roboto">Open Sans & Roboto</option>
+                            <option value="montserrat-lato">Montserrat & Lato</option>
+                            <option value="raleway-lora">Raleway & Lora</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-text-light mb-2">Color Scheme</label>
+                    <div id="color-schemes" class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-3">
+                        <button class="color-swatch flex flex-col items-center group active-scheme" data-primary="#4F46E5" data-accent="#10B981" title="Deep Blue & Emerald Green">
+                            <div class="w-8 h-8 rounded-full border-2 border-transparent group-[.active-scheme]:border-primary transition-all duration-200 flex items-center justify-center">
+                                <div class="w-6 h-6 rounded-full flex overflow-hidden">
+                                    <div class="w-1/2 h-full bg-[#4F46E5]"></div>
+                                    <div class="w-1/2 h-full bg-[#10B981]"></div>
+                                </div>
+                            </div>
+                            <span class="text-xs text-text-light mt-1 hidden sm:block">Indigo/Emerald</span>
+                        </button>
+                        <button class="color-swatch flex flex-col items-center group" data-primary="#EF4444" data-accent="#F97316" title="Vibrant Red & Orange">
+                            <div class="w-8 h-8 rounded-full border-2 border-transparent group-[.active-scheme]:border-primary transition-all duration-200 flex items-center justify-center">
+                                <div class="w-6 h-6 rounded-full flex overflow-hidden">
+                                    <div class="w-1/2 h-full bg-[#EF4444]"></div>
+                                    <div class="w-1/2 h-full bg-[#F97316]"></div>
+                                </div>
+                            </div>
+                            <span class="text-xs text-text-light mt-1 hidden sm:block">Red/Orange</span>
+                        </button>
+                        <button class="color-swatch flex flex-col items-center group" data-primary="#0EA5E9" data-accent="#8B5CF6" title="Sky Blue & Amethyst Purple">
+                            <div class="w-8 h-8 rounded-full border-2 border-transparent group-[.active-scheme]:border-primary transition-all duration-200 flex items-center justify-center">
+                                <div class="w-6 h-6 rounded-full flex overflow-hidden">
+                                    <div class="w-1/2 h-full bg-[#0EA5E9]"></div>
+                                    <div class="w-1/2 h-full bg-[#8B5CF6]"></div>
+                                </div>
+                            </div>
+                            <span class="text-xs text-text-light mt-1 hidden sm:block">Sky/Purple</span>
+                        </button>
+                        <button class="color-swatch flex flex-col items-center group" data-primary="#14B8A6" data-accent="#22C55E" title="Teal & Green">
+                            <div class="w-8 h-8 rounded-full border-2 border-transparent group-[.active-scheme]:border-primary transition-all duration-200 flex items-center justify-center">
+                                <div class="w-6 h-6 rounded-full flex overflow-hidden">
+                                    <div class="w-1/2 h-full bg-[#14B8A6]"></div>
+                                    <div class="w-1/2 h-full bg-[#22C55E]"></div>
+                                </div>
+                            </div>
+                            <span class="text-xs text-text-light mt-1 hidden sm:block">Teal/Green</span>
+                        </button>
+                        <button class="color-swatch flex flex-col items-center group" data-primary="#6366F1" data-accent="#EC4899" title="Violet & Pink">
+                            <div class="w-8 h-8 rounded-full border-2 border-transparent group-[.active-scheme]:border-primary transition-all duration-200 flex items-center justify-center">
+                                <div class="w-6 h-6 rounded-full flex overflow-hidden">
+                                    <div class="w-1/2 h-full bg-[#6366F1]"></div>
+                                    <div class="w-1/2 h-full bg-[#EC4899]"></div>
+                                </div>
+                            </div>
+                            <span class="text-xs text-text-light mt-1 hidden sm:block">Violet/Pink</span>
+                        </button>
+                        <button class="color-swatch flex flex-col items-center group" data-primary="#6B7280" data-accent="#9CA3AF" title="Charcoal & Gray">
+                            <div class="w-8 h-8 rounded-full border-2 border-transparent group-[.active-scheme]:border-primary transition-all duration-200 flex items-center justify-center">
+                                <div class="w-6 h-6 rounded-full flex overflow-hidden">
+                                    <div class="w-1/2 h-full bg-[#6B7280]"></div>
+                                    <div class="w-1/2 h-full bg-[#9CA3AF]"></div>
+                                </div>
+                            </div>
+                            <span class="text-xs text-text-light mt-1 hidden sm:block">Charcoal/Gray</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+
+            <form id="resume-form" class="space-y-8">
+                <!-- Personal Details -->
+                <section class="p-6 bg-bg-dark rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4 text-text-light">Personal Details</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-text-light mb-1">Full Name</label>
+                            <input type="text" id="name" data-resume-field="personal.name" class="form-input" placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label for="title" class="block text-sm font-medium text-text-light mb-1">Professional Title</label>
+                            <input type="text" id="title" data-resume-field="personal.title" class="form-input" placeholder="Software Engineer">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-text-light mb-1">Email</label>
+                            <input type="email" id="email" data-resume-field="personal.email" class="form-input" placeholder="john.doe@example.com" required>
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-text-light mb-1">Phone</label>
+                            <input type="tel" id="phone" data-resume-field="personal.phone" class="form-input" placeholder="+1 (123) 456-7890">
+                        </div>
+                        <div>
+                            <label for="linkedin" class="block text-sm font-medium text-text-light mb-1">LinkedIn Profile</label>
+                            <input type="url" id="linkedin" data-resume-field="personal.linkedin" class="form-input" placeholder="linkedin.com/in/johndoe">
+                        </div>
+                        <div>
+                            <label for="github" class="block text-sm font-medium text-text-light mb-1">GitHub Profile</label>
+                            <input type="url" id="github" data-resume-field="personal.github" class="form-input" placeholder="github.com/johndoe">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="portfolio" class="block text-sm font-medium text-text-light mb-1">Portfolio/Website</label>
+                            <input type="url" id="portfolio" data-resume-field="personal.portfolio" class="form-input" placeholder="yourwebsite.com">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="summary" class="block text-sm font-medium text-text-light mb-1">Professional Summary</label>
+                            <textarea id="summary" data-resume-field="personal.summary" rows="4" class="form-input" placeholder="Passionate and results-driven software engineer with 5+ years of experience..."></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Education -->
+                <section class="p-6 bg-bg-dark rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4 text-text-light">Education</h3>
+                    <div id="education-entries" class="space-y-6">
+                        <!-- Education entry template -->
+                    </div>
+                    <button type="button" id="add-education" class="btn-secondary mt-6 flex items-center">
+                        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        Add Education
+                    </button>
+                </section>
+
+                <!-- Work Experience -->
+                <section class="p-6 bg-bg-dark rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4 text-text-light">Work Experience</h3>
+                    <div id="experience-entries" class="space-y-6">
+                        <!-- Experience entry template -->
+                    </div>
+                    <button type="button" id="add-experience" class="btn-secondary mt-6 flex items-center">
+                        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        Add Experience
+                    </button>
+                </section>
+
+                <!-- Skills -->
+                <section class="p-6 bg-bg-dark rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4 text-text-light">Skills</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="technical-skills" class="block text-sm font-medium text-text-light mb-1">Technical Skills (comma separated)</label>
+                            <textarea id="technical-skills" data-resume-field="skills.technical" rows="3" class="form-input" placeholder="JavaScript, React, Node.js, Python, AWS"></textarea>
+                        </div>
+                        <div>
+                            <label for="soft-skills" class="block text-sm font-medium text-text-light mb-1">Soft Skills (comma separated)</label>
+                            <textarea id="soft-skills" data-resume-field="skills.soft" rows="3" class="form-input" placeholder="Communication, Teamwork, Problem-solving, Leadership"></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="languages" class="block text-sm font-medium text-text-light mb-1">Languages (comma separated)</label>
+                            <input type="text" id="languages" data-resume-field="skills.languages" class="form-input" placeholder="English (Native), Spanish (Intermediate)">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Projects -->
+                <section class="p-6 bg-bg-dark rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4 text-text-light">Projects</h3>
+                    <div id="project-entries" class="space-y-6">
+                        <!-- Project entry template -->
+                    </div>
+                    <button type="button" id="add-project" class="btn-secondary mt-6 flex items-center">
+                        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        Add Project
+                    </button>
+                </section>
+            </form>
+            <div class="h-20"></div> <!-- Spacer for scroll -->
+        </aside>
+
+        <!-- Resume Preview -->
+        <section id="preview" class="flex-1 p-6 lg:p-8 bg-bg-light overflow-y-auto max-h-[calc(100vh-68px)] custom-scrollbar">
+            <div class="flex flex-col sm:flex-row justify-end items-center gap-4 mb-6">
+                <button id="download-pdf" class="btn-primary flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.293a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg>
+                    Download PDF
+                </button>
+                <button id="share-link" class="btn-secondary flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.832-1.664l-4.94-2.47a3.027 3.027 0 000-.639l4.94-2.47C13.456 7.68 14.163 8 15 8z"></path></svg>
+                    Share Link
+                </button>
+            </div>
+
+            <div id="resume-container" class="relative bg-white shadow-xl rounded-lg mx-auto w-full max-w-[800px] min-h-[1000px] overflow-hidden resume-template-modern" style="--font-primary: 'Inter', sans-serif; --font-secondary: 'Merriweather', serif;">
+                <div id="resume-loading" class="absolute inset-0 flex items-center justify-center bg-white bg-opacity-80 z-10 transition-opacity duration-300 opacity-0 pointer-events-none">
+                    <div class="flex items-center gap-2 text-primary font-medium">
+                        <svg class="animate-spin h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span>Generating PDF...</span>
+                    </div>
+                </div>
+
+                <!-- Resume content will be dynamically loaded/generated here -->
+                <div id="resume-preview-content" class="p-8 resume-content">
+                    <!-- This content will be replaced by JS -->
+                </div>
+            </div>
+            <div class="h-20"></div> <!-- Spacer for scroll -->
+        </section>
+    </main>
+
+    <footer class="bg-text-dark text-white p-4 text-center text-sm">
+        <p>&copy; 2023 Resume Crafter. All rights reserved. Made with <span class="text-red-500">&hearts;</span>.</p>
+    </footer>
+
+    <!-- PDF Generation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
